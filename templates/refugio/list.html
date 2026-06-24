@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Refugios</title>
+    <style>
+        :root {
+            --bronze-light: #d4af37;
+            --bronze-mid: #aa7c11;
+            --bronze-dark: #784f10;
+            --copper: #b87333;
+            --bg-dark: #1e1a15;
+            --card-bg: #2d241e;
+            --text-light: #e8dcc4;
+            --text-muted: #a08f75;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #211914; /* Color liso oscuro de fondo según captura */
+            color: var(--text-light);
+            padding: 2rem 1rem;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            box-sizing: border-box;
+        }
+
+        .header-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.4);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin: 0;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        /* Botón de Registro Superior */
+        .btn-add {
+            background: linear-gradient(135deg, #aa7c11, #614404);
+            color: #ffffff;
+            padding: 0.8rem 1.5rem;
+            border: 2px solid #ffcc33;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.1s, background 0.2s;
+        }
+
+        .btn-add:hover {
+            background: linear-gradient(135deg, #bfa146, #aa7c11);
+            transform: translateY(-1px);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background-color: #1a130f; /* Fondo de la tabla */
+            border-radius: 4px;
+            padding: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            color: #ffcc33;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 1.2rem 1rem;
+            border-bottom: 2px solid #aa7c11;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid rgba(170, 124, 17, 0.15);
+            color: #e8dcc4;
+            font-size: 1.05rem;
+            vertical-align: middle;
+        }
+
+        tr:hover {
+            background-color: rgba(170, 124, 17, 0.05);
+        }
+
+        .id-badge {
+            font-weight: bold;
+            color: #ff9933;
+        }
+
+        /* Contenedor de Botones de Ajustes */
+        .actions-cell {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-action {
+            padding: 0.5rem 1.2rem;
+            font-size: 0.85rem;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 4px;
+            color: #ffffff;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #59461a, #33270c);
+            border: 1px solid #aa7c11;
+        }
+        .btn-edit:hover {
+            background: #aa7c11;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #592e1a, #33180c);
+            border: 1px solid #b87333;
+        }
+        .btn-delete:hover {
+            background: #b87333;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 4rem 1rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-wrapper">
+            <h1>Lista de Refugios</h1>
+            <a href="{% url 'refugio:refugio-create' %}" class="btn-add">⚙ Registrar Refugio</a>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 10%;">ID</th>
+                        <th style="width: 35%;">Nombre</th>
+                        <th style="width: 35%;">Dirección</th>
+                        <th style="width: 20%;">Ajustes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for refugio in refugios %}
+                        <tr>
+                            <td class="id-badge">#{{ refugio.id }}</td>
+                            <td>{{ refugio.nombre }}</td>
+                            <td>{{ refugio.direccion }}</td>
+                            <td class="actions-cell">
+                                <a href="{% url 'refugio:refugio-update' refugio.id %}" class="btn-action btn-edit">Modificar</a>
+                                <a href="{% url 'refugio:refugio-delete' refugio.id %}" class="btn-action btn-delete">Purgar</a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4" class="empty-state">No hay refugios registrados actualmente.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

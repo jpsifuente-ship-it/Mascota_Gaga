@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desactivación Total: Eliminar Mascota</title>
+    <style>
+        :root {
+            --danger-color: #a63a3a;
+            --danger-hover: #c94c4c;
+            --bronze-light: #d4af37;
+            --bronze-mid: #aa7c11;
+            --bronze-dark: #784f10;
+            --bg-dark: #1e1a15;
+            --card-bg: #2d241e;
+            --text-light: #e8dcc4;
+            --text-muted: #a08f75;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(var(--card-bg) 1px, transparent 0);
+            background-size: 24px 24px;
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 4px;
+            border: 3px double var(--bronze-mid);
+            border-top: 6px solid var(--danger-color);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 10px 25px rgba(0,0,0,0.7);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            line-height: 1.4;
+        }
+
+        .pet-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ff9999;
+            background-color: rgba(166, 58, 58, 0.15);
+            padding: 0.75rem;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            border: 1px dashed var(--danger-color);
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button[type="submit"] {
+            flex: 1;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, var(--danger-color), #5e1f1f);
+            color: var(--text-light);
+            border: 1px solid var(--danger-hover);
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #110f0d;
+            transition: all 0.1s;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #110f0d;
+            background: var(--danger-hover);
+        }
+
+        .btn-cancel {
+            flex: 1;
+            display: inline-block;
+            padding: 0.75rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            border: 1px solid var(--bronze-dark);
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .btn-cancel:hover {
+            background-color: rgba(170, 124, 17, 0.2);
+            color: var(--bronze-light);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>¿Estás seguro que querés eliminar esta mascota del registro?</h1>
+        <p class="pet-name">{{ object.nombre }}</p>
+        
+        <form method="post" class="actions">
+            {% csrf_token %}
+            <button type="submit">Purgar Registro</button>
+            <a href="{% url 'mascota:mascota-list' %}" class="btn-cancel">Abortar</a>
+        </form>
+    </div>
+
+</body>
+</html>
